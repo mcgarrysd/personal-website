@@ -1,6 +1,6 @@
 # Sean McGarry — personal website
 
-A writing-first personal website built with Astro. It is statically generated, uses Markdown content collections, and is ready to deploy to Cloudflare Pages.
+A writing-first personal website built with Astro. It is statically generated, uses Markdown content collections, and is ready to deploy with Cloudflare Workers static assets.
 
 ## Before launch
 
@@ -45,7 +45,7 @@ draft: false
 Write the article here.
 ```
 
-Then commit the file and push it to GitHub. Cloudflare Pages will rebuild the static site. Set `draft: true` to keep an article out of the site and RSS feed.
+Then commit the file and push it to GitHub. Cloudflare will rebuild the static site. Set `draft: true` to keep an article out of the site and RSS feed.
 
 Images placed in `public/images/` are available at `/images/filename.ext`. Fenced code blocks receive syntax highlighting. Inline mathematics uses `$...$`; display mathematics uses `$$...$$`.
 
@@ -64,17 +64,16 @@ Images placed in `public/images/` are available at `/images/filename.ext`. Fence
 
 Estimated reading time is calculated automatically from the Markdown body.
 
-## Cloudflare Pages deployment
+## Cloudflare deployment
 
-Connect the GitHub repository in Cloudflare Pages and use:
+Connect the GitHub repository to a Cloudflare Worker and use:
 
-- Framework preset: `Astro`
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Environment variable: `SITE_URL=https://your-production-domain.example`
 - Node.js version: `22.23.4`
 
-No server adapter is needed because Astro outputs static files. RSS is available at `/rss.xml`; the sitemap integration generates `/sitemap-index.xml` during the build.
+`wrangler.jsonc` tells Cloudflare to publish `dist/` as static assets and use the generated `404.html` page for missing routes. No server adapter is needed. RSS is available at `/rss.xml`; the sitemap integration generates `/sitemap-index.xml` during the build.
 
 ## Project structure
 
