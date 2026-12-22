@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../consts';
+---
+
+<BaseLayout
+  title="About"
+  description="About Sean McGarry, a computational scientist working in medical imaging, research software and scientific computing."
+>
+  <article class="about-page shell reading-width">
+    <header class="page-intro">
+      <p class="eyebrow">About</p>
+      <h1>I build software and data infrastructure for research.</h1>
+    </header>
+
+    <div class="prose">
+      <p class="lead">
+        I’m Sean McGarry, a computational scientist working at the intersection of medical
+        imaging, scientific computing and research software.
+      </p>
+
+      <p>
+        I hold a PhD and currently work in a research role at the University of Calgary. My
+        day-to-day work involves turning difficult technical and scientific problems into
+        software, analysis workflows and infrastructure that other researchers can use.
+      </p>
+
+      <p>
+        I’m especially interested in software engineering for science, responsible uses of AI,
+        durable research infrastructure and the practical craft of solving ambiguous technical
+        problems. This site is where I write through what I’m learning.
+      </p>
+
+      <aside class="placeholder-note">
+        <strong>Biography placeholder:</strong> Add the name and field of the PhD-granting
+        institution, current lab or team affiliations, and any other professional details Sean
+        wants to make public before launch.
+      </aside>
+
+      <h2>Elsewhere</h2>
+      <p>
+        Find my code on <a href={LINKS.github} rel="me">GitHub</a>, connect with me on
+        <a href={LINKS.linkedin} rel="me">LinkedIn</a>, or follow new essays through the
+        <a href="/rss.xml">RSS feed</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

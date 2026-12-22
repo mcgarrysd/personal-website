@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleList from '../components/ArticleList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../consts';
+import { byNewest } from '../utils/articles';
+
+const articles = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort(byNewest)
+  .slice(0, 4);
+---
+
+<BaseLayout>
+  <section class="hero shell">
+    <div class="hero-copy">
+      <p class="eyebrow">Medical imaging · Scientific computing · Software</p>
+      <h1>Sean McGarry, PhD</h1>
+      <p class="tagline">Notes on the increasingly strange world of knowledge work.</p>
+      <p class="introduction">
+        I’m a computational scientist at the University of Calgary. I write about the
+        practical edges of research software, AI, technical problem-solving and the systems
+        that make scientific work possible.
+      </p>
+      <div class="hero-links" aria-label="Profile links">
+        <a class="button-link" href="/about/">About me</a>
+        <a href={LINKS.github} rel="me">GitHub</a>
+        <a href={LINKS.linkedin} rel="me">LinkedIn</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+  </section>
+
+  <figure class="banner shell-wide">
+    <img
+      src="/images/knowledge-work-banner.png"
+      width="2172"
+      height="724"
+      alt="Pixel-art study with books, a researcher, a friendly robot, laboratory glassware and a cat."
+      fetchpriority="high"
+    />
+  </figure>
+
+  <section class="recent shell" aria-labelledby="recent-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">From the notebook</p>
+        <h2 id="recent-heading">Recent writing</h2>
+      </div>
+      <a href="/writing/">View all <span aria-hidden="true">→</span></a>
+    </div>
+    <ArticleList articles={articles} />
+  </section>
+</BaseLayout>

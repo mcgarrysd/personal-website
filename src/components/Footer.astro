@@ -1,0 +1,16 @@
+---
+import { LINKS } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>© {year} Sean McGarry. Built with Astro.</p>
+    <nav aria-label="External links">
+      <a href={LINKS.github} rel="me">GitHub</a>
+      <a href={LINKS.linkedin} rel="me">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+  </div>
+</footer>

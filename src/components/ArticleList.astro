@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../utils/articles';
+
+interface Props {
+  articles: CollectionEntry<'writing'>[];
+  showDescriptions?: boolean;
+}
+
+const { articles, showDescriptions = true } = Astro.props;
+---
+
+<ol class="article-list">
+  {articles.map((article) => (
+    <li>
+      <article>
+        <div class="article-meta">
+          <time datetime={article.data.published.toISOString()}>
+            {formatDate(article.data.published)}
+          </time>
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(article.body ?? '')}</span>
+          {article.data.sample && <span class="sample-label">Sample</span>}
+        </div>
+        <h2><a href={`/writing/${article.id}/`}>{article.data.title}</a></h2>
+        {showDescriptions && <p>{article.data.description}</p>}
+        {article.data.tags.length > 0 && (
+          <ul class="tag-list" aria-label="Tags">
+            {article.data.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )}
+      </article>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { LINKS } from '../consts';
+import { formatDate, readingTime } from '../utils/articles';
+
+interface Props {
+  article: CollectionEntry<'writing'>;
+}
+
+const { article } = Astro.props;
+const { title, description, published, updated, tags, sample, image } = article.data;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  article
+  published={published}
+>
+  <article class="article-page shell reading-width">
+    <header class="article-header">
+      {sample && <p class="sample-notice">Sample content — replace or remove before launch.</p>}
+      <p class="eyebrow">Essay</p>
+      <h1>{title}</h1>
+      <p class="article-deck">{description}</p>
+      <div class="article-meta">
+        <time datetime={published.toISOString()}>{formatDate(published)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(article.body ?? '')}</span>
+        {updated && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>Updated {formatDate(updated)}</span>
+          </>
+        )}
+      </div>
+      {tags.length > 0 && (
+        <ul class="tag-list" aria-label="Tags">
+          {tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      )}
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <footer class="author-bio">
+      <svg class="bio-flask" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="var(--color-text)" d="M11 3h10v4h-2v7l8 11v4H5v-4l8-11V7h-2z" />
+        <path fill="var(--color-surface)" d="M14 7h4v8l6 10H8l6-10z" />
+        <path fill="var(--color-accent)" d="M10 21h12l3 5H7z" />
+        <path fill="var(--color-highlight)" d="M13 18h3v3h-3zM18 22h2v2h-2z" />
+      </svg>
+      <div>
+        <p><strong>Sean McGarry, PhD</strong></p>
+        <p>
+          Sean works in medical imaging and scientific computing at the University of Calgary,
+          with interests in software engineering, AI and research infrastructure.
+        </p>
+        <p class="bio-links">
+          <a href="/about/">About</a>
+          <a href={LINKS.github} rel="me">GitHub</a>
+          <a href={LINKS.linkedin} rel="me">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+
+    <p class="back-link"><a href="/writing/">← All writing</a></p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import { SITE_TITLE } from '../consts';
+
+const pathname = Astro.url.pathname;
+const nav = [
+  { href: '/writing/', label: 'Writing' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="/" aria-label={`${SITE_TITLE} — home`}>
+      <svg class="wordmark-flask" viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="currentColor" d="M6 1h4v2H9v3l4 6v2H3v-2l4-6V3H6z" />
+        <path fill="var(--color-background)" d="M7 3h2v4l3 5H4l3-5z" />
+        <path fill="var(--color-accent)" d="M5 10h6l1 2H4z" />
+        <path fill="var(--color-highlight)" d="M7 8h2v1H7z" />
+      </svg>
+      <span>Sean McGarry</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
